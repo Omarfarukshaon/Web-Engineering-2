@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Events</title>
+
+    <style>
+        #box {
+            width: 250px;
+            height: 150px;
+            background-color: lightblue;
+            text-align: center;
+            padding-top: 30px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Mouse Event Demonstration</h2>
+
+    <div id="box"  onmouseover="mouseEnter()"   onmouseout="mouseLeave()">
+
+        Move Mouse Here
+
+    </div>
+
+    <script>
+
+        function mouseEnter() {
+
+            document.getElementById("box").style.backgroundColor
+                = "yellow";
+
+            document.getElementById("box").innerHTML =
+                "Mouse Entered!";
+
+        }
+
+        function mouseLeave() {
+
+            document.getElementById("box").style.backgroundColor
+                = "lightblue";
+
+            document.getElementById("box").innerHTML =
+                "Mouse Left!";
+
+        }
+
+    </script>
+
+</body>
+</html>

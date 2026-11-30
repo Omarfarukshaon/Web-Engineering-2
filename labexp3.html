@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show & Hide Example</title>
+</head>
+
+<body>
+
+    <h2>JavaScript Show and Hide</h2>
+
+    <p id="info">  JavaScript can hide or show HTML elements.  </p>
+
+    <button onclick="hideText()">Hide</button>
+
+    <button onclick="showText()">Show</button>
+
+    <script>
+
+        function hideText() {
+
+            document.getElementById("info")
+            .style.display = "none";
+
+        }
+
+        function showText() {
+
+            document.getElementById("info")
+            .style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>

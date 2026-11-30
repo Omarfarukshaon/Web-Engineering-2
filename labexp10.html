@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Welcome Message</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 80px;
+            background-color: #f4f7f6;
+        }
+        h1 { color: #2c3e50; }
+        p { font-size: 18px; }
+    </style>
+</head>
+
+<body onload="startClock()">
+
+    <div>
+        <h1 id="greeting"></h1>
+        <p id="dateTime"></p>
+    </div>
+
+    <script>
+
+	function startClock() {
+            showGreeting();
+            //setInterval(showGreeting, 1000);
+        }
+
+        function showGreeting() {
+            const now = new Date();
+            const hour = now.getHours(); // 0 to 23
+            let message = "";
+
+            if (hour < 12) {
+                message = "Good Morning!";
+            } else if (hour < 18) {
+                message = "Good Afternoon!";
+            } else {
+                message = "Good Evening!";
+            }
+
+            document.getElementById("greeting").innerText = message;
+            document.getElementById("dateTime").innerText =
+                "Current Date & Time: " + now.toLocaleString();
+        }
+
+    </script>
+
+</body>
+</html>

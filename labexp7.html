@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter Application</title>
+</head>
+
+<body>
+
+    <h2>JavaScript Counter</h2>
+
+    <h1 id="count">0</h1>
+
+    <button onclick="increase()">Increase</button>
+
+    <button onclick="decrease()">Decrease</button>
+
+    <button onclick="reset()">Reset</button>
+
+    <script>
+
+        let counter = 0;
+
+        function increase() {
+
+            counter++;
+
+            document.getElementById("count").innerHTML = counter;
+
+        }
+
+        function decrease() {
+
+            counter--;
+
+            document.getElementById("count").innerHTML = counter;
+
+        }
+
+        function reset() {
+
+            counter = 0;
+
+            document.getElementById("count").innerHTML = counter;
+
+        }
+
+    </script>
+
+</body>
+</html>

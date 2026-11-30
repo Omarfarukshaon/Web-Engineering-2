@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Changes Background</title>
+</head>
+
+<body>
+
+    <h2 id="title">JavaScript Background Changer</h2>
+    <p id="color-code"></p>
+
+    <div class="controls">
+        <button onclick="cngBGcolor('#e63946', 'white')">Red</button>
+        <button onclick="cngBGcolor('#1d3557', 'white')">Blue</button>
+        <button onclick="cngBGcolor('#2a9d8f', 'white')">Green</button>
+        <button onclick="cngBGcolor('#ffffff', 'black')">Reset</button>
+    </div>
+
+    <script>
+
+        function cngBGcolor(bgColor, textColor = 'black') {
+            document.body.style.backgroundColor = bgColor;
+            document.body.style.color = textColor;
+	    document.getElementById("color-code").innerHTML = "Current Color: " + bgColor;
+         }
+	
+
+    </script>
+
+</body>
+</html>

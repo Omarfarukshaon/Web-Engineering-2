@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information Form</title>
+
+  
+</head>
+
+<body>
+
+
+  <h1>Student Information Form</h1>
+<br>
+
+  <form id="studentForm">
+
+    <label for="name">Full Name</label>
+<br>
+    <input type="text" id="name" placeholder="e.g. Rahim Uddin" required>
+<br>
+
+    <label for="studentId">Student ID</label>
+<br>
+    <input type="text" id="studentId" placeholder="e.g. 20240101" required>
+<br>
+
+    <label for="email">Email</label>
+<br>
+    <input type="email" id="email" placeholder="e.g. rahim@example.com" required>
+<br>
+
+    <label for="age">Age</label>
+<br>
+    <input type="number" id="age" min="5" max="60" required>
+<br>
+
+    <label for="department">Department</label>
+<br>
+    <select multiple id="department">
+      <option value="CSE">CSE</option>
+      <option value="SWE">SWE</option>
+      <option value="ICT">ICT</option>
+      <option value="ECE">ECE</option>
+      <option value="BBA">BBA</option>
+      <option value="EEE">EEE</option>
+    </select>
+<br>
+
+    <label>Gender</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other" checked> Other
+
+    <br>
+    <button type="submit">Submit</button>
+  </form>
+
+ 
+  <ul id="studentTable">
+
+    
+  </ul>
+
+
+  <script>
+    // 1. Find the elements we need on the page
+    var form = document.getElementById("studentForm");
+    var tableBody = document.getElementById("tableBody");
+
+    // 2. Run this function when the form is submitted
+    form.addEventListener("submit", function (event) {
+
+      // Stop the browser from reloading the page
+      event.preventDefault();
+
+      // 3. Read the values the user typed
+      var name = document.getElementById("name").value;
+      var studentId = document.getElementById("studentId").value;
+      var email = document.getElementById("email").value;
+      var age = document.getElementById("age").value;
+      var department = document.getElementById("department").value;
+      var gender = document.querySelector('input[name="gender"]:checked').value;
+
+      // 4. Build a new table row with those values
+      var list_item = 
+                  "<td>" + name + "</td>" +
+                  "<td>" + studentId + "</td>" +
+                  "<td>" + email + "</td>" +
+                  "<td>" + age + "</td>" +
+                  "<td>" + department + "</td>" +
+                  "<td>" + gender + "</td>" ;
+
+      // 5. Add the row to the table
+      tableBody.innerHTML = tableBody.innerHTML + list_item;
+
+      // 6. Clear the form for the next student
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

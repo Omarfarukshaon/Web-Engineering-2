@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Text Preview</title>
+</head>
+
+<body>
+
+    <h2>Write Something Below</h2>
+
+    <input type="email"
+           id="username"
+           onkeyup="showText() ; countCharacters()"           
+	   placeholder="Enter your email">
+
+    <h3>Live Output:</h3>
+
+    <p id="outputText"></p>
+    <p id="outputLength"></p>
+
+    <script>
+
+        function showText() {
+
+            let email = document.getElementById("username").value;
+
+            document.getElementById("outputText").innerHTML =
+                "Hello, your mail address is:  " + email;
+
+        }
+	function countCharacters() {
+
+            let text = document.getElementById("username").value;
+
+            document.getElementById("outputLength").innerHTML =
+                "Characters typed: " + text.length;
+
+        }
+
+
+    </script>
+
+</body>
+</html>

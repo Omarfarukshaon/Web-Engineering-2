@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+
+<body>
+
+    <h2>Student Registration</h2>
+
+    <form id="regForm" onsubmit="return validateForm()">
+
+        <label>Name:</label>
+	<br>
+        <input type="text" id="name">
+	<br><br>
+
+        <label>Email:</label>
+	<br>
+        <input type="email" id="email">
+	<br><br>
+
+        <label>Age:</label>
+	<br>
+        <input type="number" id="age">
+	<br><br>
+
+        <label>Password (min 8 chars):</label>
+	<br>
+        <input type="password" id="password">
+	<br><br>
+
+        <label>Confirm Password:</label>
+	<br>
+        <input type="password" id="confirmPassword">
+	<br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        function validateForm() {
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const ageInput = document.getElementById("age");
+            const passInput = document.getElementById("password");
+            const confirmInput = document.getElementById("confirmPassword");
+            const result = document.getElementById("result");
+
+	    function showError(message, inputElement) {
+                result.style.color = "red";
+                result.innerText = message;
+                inputElement.focus();
+                return false;
+            }
+
+            //Check Name
+            if (nameInput.value.trim().length < 2) {
+                return showError("Name must be at least 2 characters long!", nameInput);
+            }
+
+            //Check Email
+            const email = emailInput.value.trim();
+            if (email == "" || !email.includes("@") || !email.includes(".")) {
+                return showError("Please enter a valid email address!", emailInput);
+            }
+
+            //Check Age range
+            const age = Number(ageInput.value);
+            if (ageInput.value == "" || age < 5 || age > 60) {
+                return showError("Age must be between 5 and 60!", ageInput);
+            }
+
+            //Check Password length
+            if (passInput.value.length < 8) {
+                return showError("Password must be at least 8 characters long!", passInput);
+            }
+
+            //Check if Passwords match
+            if (passInput.value !== confirmInput.value) {
+                return showError("Passwords do not match!", confirmInput);
+            }
+
+            // Success!
+            result.style.color = "green";
+            result.innerText = "Registration Successful for " + nameInput.value.trim() + "!";
+            document.getElementById("regForm").reset(); 
+            return false;
+        }
+    </script>
+
+</body>
+</html>
